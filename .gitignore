@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+data/raw/*.csv
+data/processed/*
+models/*.joblib
+config/calibration.yaml
+tests/fixtures/
+models/*.task
+.pytest_cache/

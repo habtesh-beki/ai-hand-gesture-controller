@@ -1,0 +1,11 @@
+# Python 3.11. mediapipe brings opencv-contrib-python; do not also install opencv-python.
+mediapipe==1.5.0
+opencv-contrib-python==5.1.0.95
+numpy==2.4.6
+scikit-learn==1.9.1
+joblib
+PyAutoGUI==0.9.54
+python-xlib==0.33
+PyYAML
+matplotlib
+pytest

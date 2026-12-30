@@ -1,0 +1,68 @@
+# Edit and restart the app. Distances are in "palm lengths", so they do not
+# depend on how far your hand is from the camera. Times are in seconds.
+camera:
+  index: 0
+  width: 1280
+  height: 720
+  fps: 30
+  mirror: true
+  enhance_low_light: true    # CLAHE boost when the picture is dark
+  low_light_level: 60        # mean brightness (0-255) below this counts as dark
+
+tracking:
+  model_path: models/hand_landmarker.task
+  max_hands: 1               # 2 draws both hands (one controls) but costs ~25 ms a frame
+  detection_confidence: 0.6
+  presence_confidence: 0.5
+  tracking_confidence: 0.5
+  preferred_hand: any        # any | Left | Right
+
+gestures:
+  classifier: rules          # rules | ml  (ml needs models/gesture_rf.joblib)
+  confidence_threshold: 0.6  # ml probability needed to accept a gesture
+  pinch_on: 0.28             # thumb-index distance that starts a left click
+  pinch_off: 0.42            # distance that ends it (hysteresis)
+  right_pinch_on: 0.30       # thumb-middle distance that starts a right click
+  right_pinch_off: 0.45
+  pinch_freeze: 0.55         # cursor holds still below this, so clicks land
+  hold:                      # how long a pose must be stable before it counts
+    point: 0.05
+    pinch: 0.07
+    right_pinch: 0.12
+    scroll: 0.15
+    open_palm: 0.15
+    fist: 0.30
+    thumb_up: 0.40
+    thumb_down: 0.40
+    none: 0.08
+  drag_release: 0.15
+
+cursor:
+  sensitivity: 1.0           # >1 means less hand travel to cross the screen
+  smoothing: 0.6             # 0 = raw and jittery, 1 = very smooth and laggy
+  speed_response: 0.008      # higher = less lag during fast movements
+  region: [0.20, 0.18, 0.80, 0.72]  # camera area mapped to screen (until calibrated)
+  calibration_file: config/calibration.yaml
+  click_cooldown: 0.5
+  click_rewind: 0.12         # click where the cursor was just before the pinch
+  drag_gain: 1.6
+
+scroll:
+  speed: 40                  # wheel steps per full camera-height of movement
+  natural: false             # false: hand up = scroll up
+  dead_zone: 0.004
+
+volume:
+  step_percent: 5
+  max_percent: 100
+  repeat_cooldown: 0.6
+
+control:
+  backend: auto              # auto | uinput | pyautogui
+  start_paused: true         # press SPACE (or hold open palm) to start
+  palm_toggle_seconds: 2.0   # hold open palm this long to pause/resume; 0 = off
+  lost_grace: 0.25           # drag is released if the hand is gone this long
+
+ui:
+  always_on_top: false
+  show_guide: true
